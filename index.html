@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>يوم الإسعاف العالمي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f8ff;
+      text-align: center;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px auto;
+      max-width: 980px;
+      padding: 0 10px;
+      text-align: center;
+    }
+    .header .right-text,
+    .header .left-text {
+      font-size: 18px;
+      color: #004080; /* أزرق */
+      font-weight: bold;
+      line-height: 1.4;
+    }
+    .header .right-text {
+      text-align: right;
+      direction: rtl;
+    }
+    .header .left-text {
+      text-align: left;
+      direction: ltr;
+    }
+    .header .logo img {
+      width: auto;
+      max-height: 70px;
+      display: block;
+      margin: 0 12px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 10px auto 40px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    video {
+      width: 100%;
+      border-radius: 12px;
+      margin: 20px 0;
+      display: block;
+    }
+
+    .question {
+      margin: 15px 0 5px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: right;
+      clear: both;
+    }
+
+    .options label {
+      display: block;
+      margin: 8px 0;
+      padding: 8px;
+      background: #e6f2ff;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+      text-align: right;
+    }
+    .options label:hover {
+      background: #cce6ff;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #0077cc;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background: #005fa3; }
+
+    .page { display: none; }
+    .active { display: block; }
+
+    #result img {
+      max-width: 300px;
+      margin-top: 20px;
+    }
+
+    @media (max-width:640px) {
+      .header { flex-direction: column; gap: 10px; }
+      .header .right-text, .header .left-text { font-size: 16px; }
+      .header .logo img { max-height: 60px; }
+      .container { margin: 8px; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <div class="header">
+    <div class="right-text">
+      <div>هيئة الشارقة للتعليم الخاص</div>
+      <div>مدرسة الاستقلال الخاصة</div>
+    </div>
+    <div class="logo">
+      <img src="1.jpg" alt="شعار المدرسة">
+    </div>
+    <div class="left-text">
+      <div>Sharjah Private Education Authority</div>
+      <div>Alestiqlal Private School</div>
+    </div>
+  </div>
+
+  <!-- الصفحة 1 -->
+  <div class="container page active" id="page1">
+    <h1>📌 يوم الإسعاف العالمي</h1>
+    <video controls>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+    <div class="question">1️⃣ لماذا تستخدم إبرة الحساسية؟</div>
+    <div class="options">
+      <label><input type="radio" name="q1" value="0"> نزلات البرد</label>
+      <label><input type="radio" name="q1" value="1"> حالات حساسية الدواء والطعام</label>
+      <label><input type="radio" name="q1" value="0"> لعلاج الجروح</label>
+    </div>
+    <div class="question">2️⃣ ما أهمية لزيق الجروح (الشريط اللاصق)؟</div>
+    <div class="options">
+      <label><input type="radio" name="q2" value="0"> للزينة فقط</label>
+      <label><input type="radio" name="q2" value="1"> لإغلاق الجروح وحمايتها</label>
+      <label><input type="radio" name="q2" value="0"> لتغطية العين</label>
+    </div>
+    <button onclick="nextPage(2)">التالي ⬅️</button>
+  </div>
+
+  <!-- الصفحة 2 -->
+  <div class="container page" id="page2">
+    <video controls>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+    <div class="question">3️⃣ أول خطوة عند معالجة جرح صغير؟</div>
+    <div class="options">
+      <label><input type="radio" name="q3" value="1"> غسل اليدين جيداً</label>
+      <label><input type="radio" name="q3" value="0"> وضع تراب على الجرح</label>
+      <label><input type="radio" name="q3" value="0"> تركه ينزف</label>
+    </div>
+    <div class="question">4️⃣ بعد تنظيف الجرح ماذا نفعل؟</div>
+    <div class="options">
+      <label><input type="radio" name="q4" value="1"> نغطيه بضماد نظيف</label>
+      <label><input type="radio" name="q4" value="0"> نتركه مكشوف</label>
+      <label><input type="radio" name="q4" value="0"> نغسله بالمعطر</label>
+    </div>
+    <button onclick="nextPage(3)">التالي ⬅️</button>
+  </div>
+
+  <!-- الصفحة 3 -->
+  <div class="container page" id="page3">
+    <video controls>
+      <source src="video3.mp4" type="video/mp4">
+    </video>
+    <div class="question">5️⃣ ماذا نفعل أولاً عند حدوث حرق بسيط؟</div>
+    <div class="options">
+      <label><input type="radio" name="q5" value="1"> تبريده بالماء الجاري</label>
+      <label><input type="radio" name="q5" value="0"> وضع معجون أسنان</label>
+      <label><input type="radio" name="q5" value="0"> تغطيته مباشرة بقطعة قماش</label>
+    </div>
+    <div class="question">6️⃣ ماذا يجب تجنب فعله مع الحروق؟</div>
+    <div class="options">
+      <label><input type="radio" name="q6" value="1"> نزع الملابس الملتصقة</label>
+      <label><input type="radio" name="q6" value="0"> تبريد المكان</label>
+      <label><input type="radio" name="q6" value="0"> تغطيته بضماد نظيف</label>
+    </div>
+    <button onclick="checkAnswers()">إظهار النتيجة ✅</button>
+  </div>
+
+  <!-- صفحة النتيجة -->
+  <div class="container page" id="resultPage">
+    <div id="result"></div>
+    <button onclick="restart()">إعادة التجربة 🔄</button>
+  </div>
+
+  <script>
+    function nextPage(pageNumber) {
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("page" + pageNumber).classList.add("active");
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      let total = 6;
+      for (let i = 1; i <= total; i++) {
+        let selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === "1") score++;
+      }
+
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById("resultPage").classList.add("active");
+
+      if (score >= 4) {
+        document.getElementById("result").innerHTML = 
+          `<p>👏 أحسنت! نتيجتك ${score} من ${total}</p>
+           <img src="2.jpg" alt="أحسنت يا بطل الإنقاذ">`;
+        document.querySelector("#resultPage button").style.display = "none";
+      } else {
+        document.getElementById("result").innerHTML = 
+          `<p>🙂 نتيجتك ${score} من ${total}. حاول مرة أخرى</p>
+           <img src="3.jpg" alt="لنعيد التجربة مرة أخرى">`;
+        document.querySelector("#resultPage button").style.display = "inline-block";
+      }
+    }
+
+    function restart() {
+      document.querySelectorAll("input[type=radio]").forEach(el => el.checked = false);
+      nextPage(1);
+    }
+  </script>
+
+</body>
+</html>
